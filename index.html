@@ -9,23 +9,18 @@
 <meta property="og:description" content="Easy miles, good conversation. A podcast recorded on the run.">
 <meta property="og:url" content="https://stridesandasides.com">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#17223b">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%2317223b'/><path d='M14 50 C 22 40, 18 30, 30 26 S 44 16, 50 12' fill='none' stroke='%23ec1c24' stroke-width='6' stroke-linecap='round'/><circle cx='14' cy='50' r='5' fill='%23edf0ea'/><circle cx='50' cy='12' r='5' fill='%23edf0ea'/></svg>">
+<meta name="theme-color" content="#262626">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%23262626'/><path d='M14 50 C 22 40, 18 30, 30 26 S 44 16, 50 12' fill='none' stroke='%23ec1c24' stroke-width='6' stroke-linecap='round'/><circle cx='14' cy='50' r='5' fill='%23edf0ea'/><circle cx='50' cy='12' r='5' fill='%23edf0ea'/></svg>">
 <style>
-  @font-face {
-    font-family: "Bricolage Grotesque";
-    src: url("fonts/bricolage-grotesque.woff2") format("woff2");
-    font-weight: 200 800; font-stretch: 75% 100%; font-display: swap;
-  }
-  @font-face { font-family: "Caveat"; src: url("fonts/caveat-latin-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; }
-  @font-face { font-family: "Caveat"; src: url("fonts/caveat-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+  @font-face { font-family: "Archivo"; src: url("fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+  @font-face { font-family: "Archivo"; src: url("fonts/archivo-italic.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-style: italic; font-display: swap; }
   :root {
     --paper: #edf0ea;
     --contour: #cfd9c8;
-    --ink: #17223b;
-    --ink-soft: #4a5570;
+    --ink: #262626;
+    --ink-soft: #575c58;
     --route: #ec1c24;
-    --pen: #3349a8;
+    --pen: #4f6b55;
     --gutter: 96px;
     --measure: 34rem;
   }
@@ -35,8 +30,7 @@
     margin: 0;
     background: var(--paper);
     color: var(--ink);
-    font-family: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-    font-optical-sizing: auto;
+    font-family: "Archivo", ui-sans-serif, system-ui, sans-serif;
     font-size: 1.1875rem;          /* 19px */
     line-height: 1.55;
   }
@@ -93,26 +87,26 @@
   .copy h2 {
     font-size: clamp(2.1rem, 3.6vw, 2.75rem);
     font-weight: 800;
+    font-stretch: 85%;
     line-height: 1.05;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.015em;
     margin: 0 0 18px;
   }
   .copy p { margin: 0 0 16px; max-width: var(--measure); text-wrap: pretty; }
 
   /* asides: margin notes in pen */
   .aside {
-    font-family: "Caveat", cursive;
+    font-style: italic;
     font-weight: 500;
-    font-size: 1.9rem;
-    line-height: 1.1;
+    font-size: 1.15rem;
+    line-height: 1.35;
     color: var(--pen);
     align-self: start;
     position: relative;
-    margin-top: 54px;
+    margin-top: 58px;
     padding-left: 44px;
-    max-width: 17rem;
+    max-width: 16rem;
     text-wrap: balance;
-    transform: rotate(-2.5deg);
   }
   .aside::before {          /* the little pen stroke tying the note back to the text */
     content: "";
@@ -129,19 +123,21 @@
   .start .marker { top: 92px; }
   .wordmark {
     margin: 0;
-    font-weight: 800;
-    font-size: clamp(4.4rem, 13vw, 8.5rem);
-    line-height: 0.86;
-    letter-spacing: -0.055em;
+    font-weight: 850;
+    font-stretch: 72%;
+    text-transform: uppercase;
+    font-size: clamp(4rem, 10.5vw, 8rem);
+    line-height: 0.9;
+    letter-spacing: -0.005em;
   }
   .wordmark .line { display: block; }
-  .wordmark .indent { padding-left: 0.55em; }
+  .wordmark .indent { padding-left: 0.4em; }
   .wordmark .amp {
-    font-family: "Caveat", cursive; font-weight: 700;
+    font-style: italic;
+    font-weight: 750;
     color: var(--route);
-    font-size: 0.62em;
-    letter-spacing: 0;
-    margin-right: 0.18em;
+    font-size: 0.5em;
+    margin-right: 0.12em;
   }
   .lede {
     font-size: clamp(1.35rem, 2.2vw, 1.6rem);
@@ -174,7 +170,7 @@
     text-decoration: none;
     border-radius: 6px;
   }
-  .btn:hover { background: #24345a; }
+  .btn:hover { background: #3a3a3a; }
   .btn.line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
   .btn.line:hover { background: var(--ink); color: var(--paper); }
 
@@ -224,15 +220,15 @@
     }
     .marker small { display: none; }
     .copy h2 { font-size: 2rem; margin-bottom: 14px; }
-    .wordmark { font-size: clamp(3.6rem, 17vw, 5rem); }
+    .wordmark { font-size: clamp(3.4rem, 16vw, 4.6rem); }
     .wordmark .indent { padding-left: 0.3em; }
     .lede { margin-top: 22px; font-size: 1.25rem; }
     .hero-lines span { display: block; white-space: normal; }
     .hero-lines br { display: none; }
     .status { margin-top: 4px; }
     .aside {
-      margin: 4px 0 0; padding-left: 40px; max-width: none;
-      font-size: 1.5rem; text-wrap: pretty; transform: rotate(-1deg);
+      margin: 6px 0 0; padding-left: 40px; max-width: none;
+      font-size: 1.05rem; text-wrap: pretty;
     }
     .aside::before { top: 6px; width: 28px; height: 18px; }
     .btn { display: block; text-align: center; margin-right: 0; }
@@ -264,7 +260,7 @@
       <p class="hero-lines"><span>A podcast recorded on the run.</span> <span>One 5k, a guest or two.</span><br><span>Their topic, our asides.</span></p>
       <span class="status">First episode coming soon</span>
     </div>
-    <p class="aside">running doesn't have to come up. it usually does.</p>
+    <p class="aside">Running doesn't have to come up. <span style="white-space:nowrap">It usually does.</span></p>
   </header>
 
   <section class="leg" aria-labelledby="how">
@@ -275,7 +271,7 @@
       <p>Then we run an easy 5k. I bring a few questions, and the guest decides where the conversation goes.</p>
       <p>At 3.1 miles we walk it out for a few minutes and wrap up. Every so often we go long instead, ten miles or more.</p>
     </div>
-    <p class="aside">walk breaks count. I checked.</p>
+    <p class="aside">Walk breaks count. I checked.</p>
   </section>
 
   <section class="leg" aria-labelledby="listen">
@@ -286,7 +282,7 @@
       <a class="btn" href="https://www.instagram.com/stridesandasides/">Follow @stridesandasides</a>
       <!-- Apple Podcasts and Spotify buttons go here once the show is listed -->
     </div>
-    <p class="aside">audio only, so nobody sees my running face</p>
+    <p class="aside">Audio only, so nobody sees my running face.</p>
   </section>
 
   <section class="leg finish" aria-labelledby="guest">
@@ -319,7 +315,7 @@
         <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
       </form>
     </div>
-    <p class="aside">you set the pace, I'll bring the questions</p>
+    <p class="aside">You set the pace. I'll bring the questions.</p>
   </section>
 
   <footer>
