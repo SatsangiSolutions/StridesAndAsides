@@ -53,10 +53,11 @@
 
   /* the route */
   .route {
-    position: absolute; left: 0; top: 0; width: var(--gutter); height: 100%;
+    position: absolute; left: 0; top: 0; width: 100%; height: 100%;
     pointer-events: none;
   }
   .route path { fill: none; stroke: var(--route); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+  .route .tittle { fill: var(--route); stroke: none; }
   .route .ghost { stroke: var(--contour); stroke-width: 5; stroke-dasharray: 2 10; }
 
   /* a leg of the run = one section */
@@ -119,7 +120,7 @@
   }
 
   /* hero: mile 0 */
-  .start { padding-top: 64px; }
+  .start { padding-top: 140px; }
   .start .marker { top: 92px; }
   .wordmark {
     margin: 0;
@@ -208,7 +209,7 @@
     body { font-size: 1.0625rem; }
     .page { padding-right: 20px; }
     .leg { grid-template-columns: 1fr; padding-top: 48px; padding-bottom: 8px; }
-    .start { padding-top: 40px; }
+    .start { padding-top: 104px; }
     /* mile number sits inside the waypoint dot */
     .marker { left: calc(-1 * var(--gutter) + 6px); top: 52px; }
     .start .marker { top: 52px; }
@@ -250,10 +251,9 @@
   <svg class="route" id="route" aria-hidden="true"></svg>
 
   <header class="leg start">
-    <div class="marker"><span>0<small> mi</small></span></div>
     <div class="copy">
       <h1 class="wordmark" aria-label="Strides and Asides">
-        <span class="line">Strides</span>
+        <span class="line">Str<span id="eye">i</span>des</span>
         <span class="line indent"><span class="amp">and</span>Asides</span>
       </h1>
       <p class="lede">Easy miles, good conversation.</p>
@@ -325,41 +325,53 @@
 </div>
 
 <script>
-/* Draw a wandering route down the gutter, passing through each mile marker. */
+/* The route starts as the dot over the I in STRIDES, arcs out to the left,
+   and winds down the page through each mile marker. */
 (function () {
   var page = document.getElementById('page');
   var svg = document.getElementById('route');
+  var drawn = false;
   function build() {
-    var h = page.offsetHeight;
-    var w = svg.getBoundingClientRect().width;
-    var markers = Array.prototype.map.call(document.querySelectorAll('.marker'), function (m) {
-      var r = m.getBoundingClientRect(), p = page.getBoundingClientRect();
-            var size = parseFloat(getComputedStyle(m, '::before').width) || 22;
-      return { x: r.left - p.left + size / 2, y: r.top - p.top + size / 2 };
+    var p = page.getBoundingClientRect();
+    var h = page.offsetHeight, w = page.offsetWidth;
+    var eye = document.getElementById('eye').getBoundingClientRect();
+    var fs = parseFloat(getComputedStyle(document.querySelector('.wordmark')).fontSize);
+    var r = Math.max(fs * 0.085, 7);
+    var cx = eye.left - p.left + eye.width / 2;
+    var cy = eye.top - p.top + fs * 0.17 - r - fs * 0.07;
+    var marks = Array.prototype.map.call(document.querySelectorAll('.marker'), function (m) {
+      var b = m.getBoundingClientRect();
+      var size = parseFloat(getComputedStyle(m, '::before').width) || 22;
+      return { x: b.left - p.left + size / 2, y: b.top - p.top + size / 2 };
     });
-    if (!markers.length) return;
-    var d = 'M ' + markers[0].x + ' ' + markers[0].y;
-    for (var i = 1; i < markers.length; i++) {
-      var a = markers[i - 1], b = markers[i];
-      var span = b.y - a.y;
-      var swing = w < 80 ? 8 : Math.min(w - a.x - 6, 30);
+    if (!marks.length) return;
+    var gx = marks[0].x;
+    var lift = Math.min(fs * 0.9, cy - 12);
+    /* arch from the I dot up and over to the gutter, then down */
+    var d = 'M ' + cx + ' ' + cy +
+      ' C ' + cx + ' ' + (cy - lift) + ', ' + gx + ' ' + (cy - lift) + ', ' + gx + ' ' + (cy + fs * 0.6);
+    var prev = { x: gx, y: cy + fs * 0.6 };
+    var narrow = w < 700;
+    marks.forEach(function (b, i) {
+      var span = b.y - prev.y;
+      var swing = narrow ? 8 : 26;
       var dir = i % 2 ? 1 : -1;
-      /* keep the line off the mile labels: never wander more than 10px left of the markers */
-      var c1x = Math.max(a.x + swing * dir, a.x - 10), c2x = Math.max(b.x - swing * dir, b.x - 10);
-      d += ' C ' + c1x + ' ' + (a.y + span * 0.35) + ', ' + c2x + ' ' + (a.y + span * 0.65) + ', ' + b.x + ' ' + b.y;
-    }
-    var last = markers[markers.length - 1];
+      var c1x = Math.max(prev.x + swing * dir, prev.x - 10), c2x = Math.max(b.x - swing * dir, b.x - 10);
+      d += ' C ' + c1x + ' ' + (prev.y + span * 0.35) + ', ' + c2x + ' ' + (prev.y + span * 0.65) + ', ' + b.x + ' ' + b.y;
+      prev = b;
+    });
+    var last = marks[marks.length - 1];
     var tail = 'M ' + last.x + ' ' + last.y + ' L ' + last.x + ' ' + (h - 8);
     svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
-    svg.innerHTML = '<path class="ghost" d="' + tail + '"/><path class="draw" d="' + d + '"/>';
-    var p = svg.querySelector('.draw');
-    var len = p.getTotalLength();
-    p.style.setProperty('--len', len);
-    p.style.strokeDasharray = len;
-    if (drawn) p.style.animation = 'none';   /* only draw once, not on every resize */
+    svg.innerHTML = '<path class="ghost" d="' + tail + '"/><path class="draw" d="' + d + '"/>' +
+      '<circle class="tittle" cx="' + cx + '" cy="' + cy + '" r="' + r + '"/>';
+    var path = svg.querySelector('.draw');
+    var len = path.getTotalLength();
+    path.style.setProperty('--len', len);
+    path.style.strokeDasharray = len;
+    if (drawn) path.style.animation = 'none';
     drawn = true;
   }
-  var drawn = false;
   var t;
   function rebuild() { clearTimeout(t); t = setTimeout(build, 120); }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(build); else build();
