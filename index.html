@@ -88,6 +88,8 @@
   }
   .marker span { position: absolute; right: calc(100% + 10px); top: 50%; transform: translateY(-50%); white-space: nowrap; }
 
+  .marker small { font-size: inherit; font-weight: inherit; }
+  .hero-lines span { white-space: nowrap; }
   .copy h2 {
     font-size: clamp(1.9rem, 3.4vw, 2.6rem);
     font-weight: 800;
@@ -186,15 +188,35 @@
   footer p { margin: 0 0 6px; }
 
   @media (max-width: 820px) {
-    :root { --gutter: 62px; }
+    :root { --gutter: 58px; }
+    body { font-size: 1.0625rem; }
     .page { padding-right: 20px; }
-    .leg { grid-template-columns: 1fr; padding-top: 64px; }
-    .marker { left: calc(-1 * var(--gutter) + 8px); top: 68px; font-size: 0.6875rem; }
-    .marker::before { width: 18px; height: 18px; border-width: 4px; }
-    .marker span { top: 30px; right: auto; left: calc(100% + 4px); transform: none; }
-    .start .marker { top: 76px; }
-    .aside { margin-top: 10px; font-size: 1.7rem; transform: rotate(-1.5deg); }
-    .wordmark .indent { padding-left: 0.35em; }
+    .leg { grid-template-columns: 1fr; padding-top: 48px; padding-bottom: 8px; }
+    .start { padding-top: 40px; }
+    /* mile number sits inside the waypoint dot */
+    .marker { left: calc(-1 * var(--gutter) + 6px); top: 52px; }
+    .start .marker { top: 52px; }
+    .marker::before { width: 32px; height: 32px; border-width: 4px; }
+    .marker span {
+      left: 0; right: auto; top: 0; transform: none;
+      width: 32px; height: 32px; display: grid; place-items: center;
+      font-size: 0.6875rem; letter-spacing: -0.02em;
+    }
+    .marker small { display: none; }
+    .copy h2 { font-size: 1.85rem; margin-bottom: 14px; }
+    .wordmark { font-size: clamp(3.6rem, 17vw, 5rem); }
+    .wordmark .indent { padding-left: 0.3em; }
+    .lede { margin-top: 22px; font-size: 1.25rem; }
+    .hero-lines span { display: block; white-space: normal; }
+    .hero-lines br { display: none; }
+    .status { margin-top: 4px; }
+    .aside {
+      margin: 4px 0 0; padding-left: 40px; max-width: none;
+      font-size: 1.5rem; text-wrap: pretty; transform: rotate(-1deg);
+    }
+    .aside::before { top: 6px; width: 28px; height: 18px; }
+    .btn { display: block; text-align: center; margin-right: 0; }
+    footer { padding-top: 48px; }
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -210,21 +232,21 @@
   <svg class="route" id="route" aria-hidden="true"></svg>
 
   <header class="leg start">
-    <div class="marker"><span>0 mi</span></div>
+    <div class="marker"><span>0<small> mi</small></span></div>
     <div class="copy">
       <h1 class="wordmark" aria-label="Strides and Asides">
         <span class="line">Strides</span>
         <span class="line indent"><span class="amp">and</span>Asides</span>
       </h1>
       <p class="lede">Easy miles, good conversation.</p>
-      <p>A podcast recorded on the run. One 5k, a guest or two.<br>Their topic, our asides.</p>
+      <p class="hero-lines"><span>A podcast recorded on the run.</span> <span>One 5k, a guest or two.</span><br><span>Their topic, our asides.</span></p>
       <span class="status">First episode coming soon</span>
     </div>
     <p class="aside">running doesn't have to come up. it usually does.</p>
   </header>
 
   <section class="leg" aria-labelledby="how">
-    <div class="marker"><span>1 mi</span></div>
+    <div class="marker"><span>1<small> mi</small></span></div>
     <div class="copy">
       <h2 id="how">How an episode happens</h2>
       <p>We start with an opening stretch: about ten minutes standing at the start while I introduce the guest and we get to know each other.</p>
@@ -235,7 +257,7 @@
   </section>
 
   <section class="leg" aria-labelledby="listen">
-    <div class="marker"><span>2 mi</span></div>
+    <div class="marker"><span>2<small> mi</small></span></div>
     <div class="copy">
       <h2 id="listen">Listen</h2>
       <p>The first episodes are on the way. Follow on Instagram to hear when they're out, then find the show wherever you get podcasts.</p>
@@ -246,7 +268,7 @@
   </section>
 
   <section class="leg finish" aria-labelledby="guest">
-    <div class="marker"><span>3.1 mi</span></div>
+    <div class="marker"><span>3.1<small> mi</small></span></div>
     <div class="copy">
       <h2 id="guest">Run one with me</h2>
       <p>If you can talk for 3.1 miles, you can be a guest. You pick the topic. Send a DM and we'll find a day and a route.</p>
