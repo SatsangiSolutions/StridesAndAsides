@@ -178,6 +178,28 @@
   .btn.line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
   .btn.line:hover { background: var(--ink); color: var(--paper); }
 
+  .guest-form { margin-top: 22px; display: grid; gap: 18px; max-width: var(--measure); }
+  .guest-form .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .guest-form label { display: grid; gap: 6px; font-weight: 600; font-size: 1rem; }
+  .guest-form .opt { font-weight: 400; color: var(--ink-soft); }
+  .guest-form input[type="text"], .guest-form textarea {
+    font: inherit; font-weight: 400; font-size: 1.0625rem; color: var(--ink);
+    background: #f7f9f5;
+    border: 0; border-bottom: 2px solid var(--ink);
+    border-radius: 6px 6px 0 0;
+    padding: 10px 12px;
+    width: 100%;
+  }
+  .guest-form textarea { resize: vertical; min-height: 7rem; }
+  .guest-form input::placeholder, .guest-form textarea::placeholder { color: #8a93a6; }
+  .guest-form input:focus, .guest-form textarea:focus { outline: none; border-bottom-color: var(--route); background: #fff; }
+  .guest-form .btn { justify-self: start; border: 0; cursor: pointer; font: inherit; font-weight: 600; }
+  .guest-form .btn[disabled] { opacity: .6; cursor: wait; }
+  .guest-form .bot { display: none; }
+  .form-status { margin: 0; font-weight: 600; min-height: 1.5em; }
+  .form-status.ok { color: #1f6b4a; }
+  .form-status.err { color: #b3243f; }
+  .alt-contact { color: var(--ink-soft); font-size: 1rem; margin-top: 8px; }
   .finish h2 { font-size: clamp(2.4rem, 5vw, 3.6rem); }
 
   footer {
@@ -216,6 +238,8 @@
     }
     .aside::before { top: 6px; width: 28px; height: 18px; }
     .btn { display: block; text-align: center; margin-right: 0; }
+    .guest-form .pair { grid-template-columns: 1fr; }
+    .guest-form .btn { justify-self: stretch; }
     footer { padding-top: 48px; }
   }
 
@@ -271,8 +295,35 @@
     <div class="marker"><span>3.1<small> mi</small></span></div>
     <div class="copy">
       <h2 id="guest">Run one with me</h2>
-      <p>If you can talk for 3.1 miles, you can be a guest. You pick the topic. Send a DM and we'll find a day and a route.</p>
-      <a class="btn line" href="https://www.instagram.com/stridesandasides/">Send a DM</a>
+      <p>If you can talk for 3.1 miles, you can be a guest. You pick the topic. Tell me a little about yourself and I'll get back to you to find a day and a route.</p>
+      <form class="guest-form" id="guest-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="30863927-fbe1-44d6-92cf-ff81ec119d54">
+        <input type="hidden" name="subject" value="New guest request: Strides and Asides">
+        <input type="hidden" name="from_name" value="stridesandasides.com">
+        <input type="checkbox" name="botcheck" class="bot" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="pair">
+          <label>Your name
+            <input type="text" name="name" autocomplete="name" required>
+          </label>
+          <label>Email or Instagram handle
+            <input type="text" name="contact" autocomplete="email" required>
+          </label>
+        </div>
+        <div class="pair">
+          <label>Where would you want to run?
+            <input type="text" name="where" placeholder="City or neighborhood" required>
+          </label>
+          <label><span>Easy pace <span class="opt">(optional)</span></span>
+            <input type="text" name="pace" placeholder="e.g. 11:00/mile">
+          </label>
+        </div>
+        <label>What would you want to talk about?
+          <textarea name="topic" rows="4" required></textarea>
+        </label>
+        <button class="btn" type="submit">Send guest request</button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+      <p class="alt-contact">Rather DM? Find me at <a href="https://www.instagram.com/stridesandasides/">@stridesandasides</a> on Instagram.</p>
     </div>
     <p class="aside">you set the pace, I'll bring the questions</p>
   </section>
@@ -323,6 +374,34 @@
   function rebuild() { clearTimeout(t); t = setTimeout(build, 120); }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(build); else build();
   window.addEventListener('resize', rebuild);
+})();
+</script>
+<script>
+/* Send the guest form in the background and show the result on the page. */
+(function () {
+  var form = document.getElementById('guest-form');
+  var status = document.getElementById('form-status');
+  if (!form || !window.fetch) return;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true; btn.textContent = 'Sending...';
+    status.className = 'form-status'; status.textContent = '';
+    fetch(form.action, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(form) })
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        if (data.success) {
+          form.reset();
+          status.className = 'form-status ok';
+          status.textContent = "Got it, thanks. I'll be in touch soon to find a day and a route.";
+        } else { throw new Error(data.message); }
+      })
+      .catch(function () {
+        status.className = 'form-status err';
+        status.textContent = "That didn't go through. Try again, or DM @stridesandasides on Instagram.";
+      })
+      .then(function () { btn.disabled = false; btn.textContent = 'Send guest request'; });
+  });
 })();
 </script>
 </body>
