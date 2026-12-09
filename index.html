@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strides and Asides | A running podcast</title>
+<meta name="description" content="A running podcast that can't stay on topic. One easy 5k, a guest or two, and all the asides. Recorded on the run.">
+<meta property="og:title" content="Strides and Asides">
+<meta property="og:description" content="A running podcast that can't stay on topic. One easy 5k, a guest or two, and all the asides.">
+<meta property="og:url" content="https://stridesandasides.com">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1f3d36">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231f3d36'/><text x='32' y='44' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23f2a65a' text-anchor='middle'>S&amp;A</text></svg>">
+<style>
+  :root {
+    --bg: #f6f1e7;
+    --ink: #1c2421;
+    --muted: #5b6661;
+    --green: #1f3d36;
+    --orange: #e8833a;
+    --orange-soft: #f2a65a;
+    --card: #fffaf1;
+    --line: #e3dccd;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+  a { color: var(--green); }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+  header.hero {
+    background: var(--green);
+    color: #f6f1e7;
+    padding: 72px 0 88px;
+    position: relative;
+    overflow: hidden;
+  }
+  /* a dashed "route" line across the hero */
+  header.hero::after {
+    content: "";
+    position: absolute;
+    left: -5%; right: -5%; bottom: 36px;
+    border-bottom: 3px dashed rgba(242,166,90,.55);
+    transform: rotate(-2deg);
+  }
+  .wordmark {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    font-size: clamp(44px, 9vw, 76px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    margin: 0 0 20px;
+  }
+  .wordmark .amp { color: var(--orange-soft); font-style: italic; }
+  .tagline {
+    font-size: clamp(20px, 3.2vw, 26px);
+    margin: 0 0 10px;
+    font-weight: 600;
+  }
+  .sub { margin: 0; color: #d6ddd8; max-width: 560px; }
+  .badge {
+    display: inline-block;
+    margin-top: 28px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(242,166,90,.16);
+    color: var(--orange-soft);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: .02em;
+  }
+
+  main section { padding: 56px 0 8px; }
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 30px;
+    line-height: 1.2;
+    margin: 0 0 18px;
+    color: var(--green);
+  }
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .steps li {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px 18px 16px 58px;
+    position: relative;
+  }
+  .steps li::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute; left: 16px; top: 15px;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--orange); color: #fff;
+    font-weight: 700; font-size: 15px;
+    display: grid; place-items: center;
+  }
+  .steps { counter-reset: step; }
+
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+  .btn {
+    display: inline-block;
+    padding: 12px 20px;
+    border-radius: 12px;
+    background: var(--green);
+    color: #f6f1e7;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .btn.alt { background: transparent; color: var(--green); border: 2px solid var(--green); }
+  .btn:hover { filter: brightness(1.1); }
+  .note { color: var(--muted); font-size: 16px; }
+
+  footer {
+    margin-top: 64px;
+    border-top: 1px solid var(--line);
+    padding: 28px 0 48px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+  footer a { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1 class="wordmark">Strides <span class="amp">&amp;</span> Asides</h1>
+    <p class="tagline">A running podcast that can't stay on topic.</p>
+    <p class="sub">One easy 5k, a guest or two, and all the asides. Recorded on the run, at a pace where everyone can still talk.</p>
+    <span class="badge">First episode coming soon</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="how">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li>A guest and I meet up and run an easy 5k at conversational pace.</li>
+      <li>The mics go on and the conversation goes wherever it wants to go.</li>
+      <li>You hear the whole run, breathing, footsteps, and passing birds included.</li>
+      <li>Every so often there's a long-run episode: 10 miles or more with someone who can talk that far.</li>
+    </ol>
+  </section>
+
+  <section id="listen">
+    <h2>Listen</h2>
+    <p>Episodes are on the way. Follow along on Instagram to hear when the first one drops.</p>
+    <div class="cta-row">
+      <a class="btn" href="https://www.instagram.com/stridesandasides/">@stridesandasides on Instagram</a>
+      <!-- Apple Podcasts and Spotify links go here once the show is listed -->
+    </div>
+  </section>
+
+  <section id="guest">
+    <h2>Want to run with me?</h2>
+    <p>If you can hold a conversation for 3.1 miles, you can be a guest. Fast, slow, brand new, or a few ultras deep, it doesn't matter. Walk breaks are welcome.</p>
+    <div class="cta-row">
+      <a class="btn alt" href="https://www.instagram.com/stridesandasides/">Send a DM</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <p>Hosted by Brett (<a href="https://www.instagram.com/chronicyogi904/">@chronicyogi904</a>).</p>
+  <p>&copy; 2026 Strides and Asides</p>
+</footer>
+
+</body>
+</html>
