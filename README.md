@@ -6,3 +6,4 @@ Live at https://stridesandasides.com (GitHub Pages, served from the `main` branc
 
 - `index.html`: the whole site, one self-contained page
 - `CNAME`: custom domain for GitHub Pages
+- `fonts/`: self-hosted Bricolage Grotesque and Caveat (SIL Open Font License, see the OFL files)
