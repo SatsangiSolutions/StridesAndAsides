@@ -182,7 +182,7 @@
   .guest-form .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
   .guest-form label { display: grid; gap: 6px; font-weight: 600; font-size: 1rem; }
   .guest-form .opt { font-weight: 400; color: var(--ink-soft); }
-  .guest-form input[type="text"], .guest-form textarea {
+  .guest-form input[type="text"], .guest-form input[type="email"], .guest-form textarea {
     font: inherit; font-weight: 400; font-size: 1.0625rem; color: var(--ink);
     background: #f7f9f5;
     border: 0; border-bottom: 2px solid var(--ink);
@@ -199,7 +199,6 @@
   .form-status { margin: 0; font-weight: 600; min-height: 1.5em; }
   .form-status.ok { color: #1f6b4a; }
   .form-status.err { color: #b3243f; }
-  .alt-contact { color: var(--ink-soft); font-size: 1rem; margin-top: 8px; }
   .finish h2 { font-size: clamp(2.4rem, 5vw, 3.6rem); }
 
   footer {
@@ -295,7 +294,7 @@
     <div class="marker"><span>3.1<small> mi</small></span></div>
     <div class="copy">
       <h2 id="guest">Run one with me</h2>
-      <p>If you can talk for 3.1 miles, you can be a guest. You pick the topic. Tell me a little about yourself and I'll get back to you to find a day and a route.</p>
+      <p>If you can talk for 3.1 miles, you can be a guest. You pick the topic. Tell me a little about yourself and I'll email you to set a day and a route.</p>
       <form class="guest-form" id="guest-form" action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value="30863927-fbe1-44d6-92cf-ff81ec119d54">
         <input type="hidden" name="subject" value="New guest request: Strides and Asides">
@@ -305,14 +304,11 @@
           <label>Your name
             <input type="text" name="name" autocomplete="name" required>
           </label>
-          <label>Email or Instagram handle
-            <input type="text" name="contact" autocomplete="email" required>
+          <label>Email
+            <input type="email" name="email" autocomplete="email" required>
           </label>
         </div>
         <div class="pair">
-          <label>Where would you want to run?
-            <input type="text" name="where" placeholder="City or neighborhood" required>
-          </label>
           <label><span>Easy pace <span class="opt">(optional)</span></span>
             <input type="text" name="pace" placeholder="e.g. 11:00/mile">
           </label>
@@ -323,7 +319,6 @@
         <button class="btn" type="submit">Send guest request</button>
         <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
       </form>
-      <p class="alt-contact">Rather DM? Find me at <a href="https://www.instagram.com/stridesandasides/">@stridesandasides</a> on Instagram.</p>
     </div>
     <p class="aside">you set the pace, I'll bring the questions</p>
   </section>
@@ -398,7 +393,7 @@
       })
       .catch(function () {
         status.className = 'form-status err';
-        status.textContent = "That didn't go through. Try again, or DM @stridesandasides on Instagram.";
+        status.textContent = "That didn't go through. Check your connection and try again.";
       })
       .then(function () { btn.disabled = false; btn.textContent = 'Send guest request'; });
   });
